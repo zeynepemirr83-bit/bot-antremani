@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Bot Antrenmanı",
+  "version": "0.1.0",
+  "description": "Satranç botlarına karşı pratik yapmak için eğitim arayüzü.",
+  "action": {
+    "default_title": "Bot Antrenmanı",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage"]
+}

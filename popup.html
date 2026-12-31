@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bot Antrenmanı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/crown.png" alt="" class="logo">
+        <div>
+          <h1>Bot <span>Antrenmanı</span></h1>
+          <p>Daha iyi düşün. Daha güçlü ol.</p>
+        </div>
+      </div>
+      <span class="version">BETA 0.1</span>
+    </header>
+
+    <section id="home" class="page active">
+      <button class="menu-card" data-page="training">
+        <span class="menu-icon green">♟</span>
+        <span class="menu-copy"><strong>Antrenman Modu</strong><small>Botlara karşı pratik yap.</small></span>
+        <span class="chevron">›</span>
+      </button>
+      <button class="menu-card" data-page="difficulty">
+        <span class="menu-icon">⚙</span>
+        <span class="menu-copy"><strong>Zorluk Ayarları</strong><small>Rakip seviyesini belirle.</small></span>
+        <span class="chevron">›</span>
+      </button>
+      <button class="menu-card" data-page="mistakes">
+        <span class="menu-icon blue">⌕</span>
+        <span class="menu-copy"><strong>Yanlış Hamle Tespiti</strong><small>Hatalarını öğren.</small></span>
+        <span class="chevron">›</span>
+      </button>
+      <button class="menu-card" data-page="explanations">
+        <span class="menu-icon yellow">✦</span>
+        <span class="menu-copy"><strong>Hamle Açıklaması</strong><small>Hamlelerin mantığını keşfet.</small></span>
+        <span class="chevron">›</span>
+      </button>
+
+      <section class="premium-card">
+        <div class="premium-title"><span class="crown">♛</span><div><strong>Premium Özellikler</strong><small>İki yol analizi, akıllı ipuçları ve gelişmiş raporlar.</small></div></div>
+        <div class="premium-bottom"><span class="price">2 € / ay</span><button id="premiumBtn" class="premium-button">Premium'u keşfet</button></div>
+      </section>
+    </section>
+
+    <section id="training" class="page">
+      <button class="back-button" data-page="home">← Ana menü</button>
+      <h2>Antrenman Modu</h2>
+      <p class="muted">İlk sürümde antrenman ekranının taslağı hazır. Satranç tahtası ve Stockfish bağlantısını sonraki aşamada ekleyeceğiz.</p>
+      <div class="placeholder-board" aria-label="Satranç tahtası önizlemesi">♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜<br>♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟<br><br>♙ ♙ ♙ ♙ ♙ ♙ ♙ ♙<br>♖ ♘ ♗ ♕ ♔ ♗ ♘ ♖</div>
+      <p class="notice">Bu sürüm henüz hamle hesaplamaz veya Chess.com oyunlarını okumaz.</p>
+    </section>
+
+    <section id="difficulty" class="page">
+      <button class="back-button" data-page="home">← Ana menü</button>
+      <h2>Zorluk Ayarları</h2>
+      <p class="muted">Antrenman rakibinin seviyesini seç.</p>
+      <label class="choice"><input type="radio" name="level" value="Başlangıç" checked> Başlangıç</label>
+      <label class="choice"><input type="radio" name="level" value="Kolay"> Kolay</label>
+      <label class="choice"><input type="radio" name="level" value="Orta"> Orta</label>
+      <label class="choice"><input type="radio" name="level" value="Zor"> Zor</label>
+      <label class="choice"><input type="radio" name="level" value="Uzman"> Uzman <span class="premium-tag">PREMIUM TASLAĞI</span></label>
+      <p id="savedLevel" class="notice">Seçim bu prototipte cihazında kaydedilmez.</p>
+    </section>
+
+    <section id="mistakes" class="page">
+      <button class="back-button" data-page="home">← Ana menü</button>
+      <h2>Yanlış Hamle Tespiti</h2>
+      <p class="muted">Oyun analizi eklendiğinde hamleler burada sınıflandırılacak.</p>
+      <div class="info-row"><b>İyi hamle</b><span>Konumu koruyan veya geliştiren hamle.</span></div>
+      <div class="info-row"><b>Hata</b><span>Daha iyi bir seçeneği kaçıran hamle.</span></div>
+      <div class="info-row"><b>Büyük hata</b><span>Konumda ciddi kayba yol açan hamle.</span></div>
+    </section>
+
+    <section id="explanations" class="page">
+      <button class="back-button" data-page="home">← Ana menü</button>
+      <h2>Hamle Açıklaması</h2>
+      <p class="muted">Öğretmen sistemi, bir hamlenin neden iyi olduğunu sade bir dille açıklayacak.</p>
+      <div class="hint-box"><span>💡</span><p>Örnek: “Bu hamle merkeze etki ediyor ve taşlarının gelişimini destekliyor.”</p></div>
+    </section>
+
+    <section id="premium" class="page">
+      <button class="back-button" data-page="home">← Ana menü</button>
+      <h2 class="rainbow-text">Premium Özellikler</h2>
+      <div class="big-price">2 € <small>/ ay</small></div>
+      <ul class="premium-list">
+        <li>Yeşil ok: en iyi devam yolu</li>
+        <li>Mavi ok: alternatif devam yolu</li>
+        <li>Çok aşamalı akıllı ipuçları</li>
+        <li>Gelişmiş oyun raporları</li>
+      </ul>
+      <p class="notice">Premium satın alma henüz etkin değil. Ödeme altyapısı daha sonra, güvenli biçimde kurulacak.</p>
+    </section>
+
+    <footer><span>Bot Antrenmanı · İlk prototip</span><span class="online-dot">● Arayüz hazır</span></footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
