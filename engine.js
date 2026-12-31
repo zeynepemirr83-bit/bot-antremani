@@ -14,7 +14,7 @@ class ChessEngine {
 
       try {
         this.worker = new Worker(
-          chrome.runtime.getURL(""engine/stockfish_19_lite_single.js"")
+          chrome.runtime.getURL(""engine/stockfish-19-lite-single.js"")
         );
 
         this.worker.onmessage = event => {
