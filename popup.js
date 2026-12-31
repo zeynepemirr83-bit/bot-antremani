@@ -1,6 +1,7 @@
 
 const pages = [...document.querySelectorAll(".page")];
 
+// Sayfa geçişleri
 function showPage(name) {
   pages.forEach(page => {
     page.classList.toggle("active", page.id === name);
@@ -54,8 +55,37 @@ if (typeof chrome !== "undefined" && chrome.storage) {
       });
 
       if (savedLevel) {
-        savedLevel.textContent = `Seçilen seviye: ${result.botLevel}`;
+        savedLevel.textContent =
+          `Seçilen seviye: ${result.botLevel}`;
       }
+    }
+  });
+}
+
+// Stockfish bağlantı testi
+const testEngineBtn =
+  document.getElementById("testEngineBtn");
+
+const engineStatus =
+  document.getElementById("engineStatus");
+
+if (testEngineBtn && engineStatus) {
+  testEngineBtn.addEventListener("click", async () => {
+    engineStatus.textContent = "Stockfish yükleniyor...";
+    testEngineBtn.disabled = true;
+
+    try {
+      await chessEngine.load();
+
+      engineStatus.textContent =
+        "Stockfish bağlantısı hazır!";
+    } catch (error) {
+      engineStatus.textContent =
+        "Bağlantı hatası: " + error.message;
+
+      console.error("Stockfish hatası:", error);
+    } finally {
+      testEngineBtn.disabled = false;
     }
   });
 }
