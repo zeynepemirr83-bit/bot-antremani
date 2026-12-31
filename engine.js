@@ -5,34 +5,41 @@ class ChessEngine {
     this.ready = false;
   }
 
-  async load() {
-    if (this.worker) return;
+  load() {
+    return new Promise((resolve, reject) => {
+      if (this.worker) {
+        resolve();
+        return;
+      }
 
-    try {
-      this.worker = new Worker(
-        chrome.runtime.getURL("engine/stockfish.js")
-      );
+      try {
+        this.worker = new Worker(
+          chrome.runtime.getURL("engine/stockfish-19-lite-single.js")
+        );
 
-      this.worker.onmessage = event => {
-        const message = event.data;
+        this.worker.onmessage = event => {
+          const message = String(event.data);
 
-        if (message === "uciok") {
-          this.ready = true;
-          console.log("Stockfish hazır!");
-        }
+          if (message === "uciok") {
+            this.ready = true;
+            resolve();
+          }
+        };
 
-        console.log("Stockfish:", message);
-      };
+        this.worker.onerror = error => {
+          reject(error);
+        };
 
-      this.worker.postMessage("uci");
-    } catch (error) {
-      console.error("Motor yüklenemedi:", error);
-    }
+        this.worker.postMessage("uci");
+      } catch (error) {
+        reject(error);
+      }
+    });
   }
 
   analyze(fen, depth = 12) {
     if (!this.ready) {
-      console.warn("Motor henüz hazır değil.");
+      console.warn("Stockfish henüz hazır değil.");
       return;
     }
 
