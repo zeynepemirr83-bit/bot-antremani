@@ -26,8 +26,8 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "engine/stockfish-19-lite-single.js",
-        "engine/stockfish-19-lite-single.wasm"
+        "engine/stockfish_19_lite_single.js",
+        "engine/stockfish_19_lite_single.wasm"
       ],
       "matches": ["<all_urls>"]
     }
