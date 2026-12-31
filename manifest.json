@@ -1,11 +1,35 @@
+
 {
   "manifest_version": 3,
   "name": "Bot Antrenmanı",
-  "version": "0.1.0",
-  "description": "Satranç botlarına karşı pratik yapmak için eğitim arayüzü.",
+  "version": "0.2.0",
+  "description": "Satranç botlarına karşı antrenman ve analiz aracı.",
   "action": {
     "default_title": "Bot Antrenmanı",
     "default_popup": "popup.html"
   },
-  "permissions": ["storage"]
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.chess.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.chess.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "engine/stockfish-19-lite-single.js",
+        "engine/stockfish-19-lite-single.wasm"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
 }
